@@ -3,6 +3,7 @@ layout: base
 ---
 <article>
   <p class="date">{{ page.date | date: "%d %b %Y" | downcase }}</p>
+  {% if page.title %}<h1 class="note-title">{{ page.title }}</h1>{% endif %}
   {{ content }}
 </article>
 <footer class="foot">

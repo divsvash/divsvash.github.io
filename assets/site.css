@@ -41,7 +41,15 @@ a { color: inherit; text-decoration: none; }
   margin: 0;
 }
 
-article .date { margin-bottom: 26px; }
+article .date { margin-bottom: 10px; }
+
+article .note-title {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.45;
+  margin: 0 0 24px;
+  text-wrap: pretty;
+}
 
 ol.notes {
   list-style: none;

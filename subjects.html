@@ -16,7 +16,7 @@ permalink: /subjects/
     <h2>{{ s }}</h2>
     <ul>
     {% for note in sn %}
-      <li><span class="date">{{ note.date | date: "%d %b %Y" | downcase }}</span> <a href="{{ note.url }}">{{ note.content | strip_html | strip | split: nl | first | truncate: 70 }}</a></li>
+      <li><span class="date">{{ note.date | date: "%d %b %Y" | downcase }}</span> <a href="{{ note.url }}">{{ note.title | default: note.content | strip_html | strip | split: nl | first | truncate: 70 }}</a></li>
     {% endfor %}
     </ul>
   </li>
