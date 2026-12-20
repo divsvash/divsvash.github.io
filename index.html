@@ -4,6 +4,10 @@ layout: base
 {% assign notes = site.notes | sort: "date" | reverse %}
 {% assign nl = "
 " %}
+<header class="top">
+  <h1 class="site-name">{{ site.title }}</h1>
+  <p class="site-sub">{{ site.description }}</p>
+</header>
 {% if notes.size > 0 %}
 <ol class="notes">
 {% for note in notes %}
