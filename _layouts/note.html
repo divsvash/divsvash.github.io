@@ -1,0 +1,10 @@
+---
+layout: base
+---
+<article>
+  <p class="date">{{ page.date | date: "%d %b %Y" | downcase }}</p>
+  {{ content }}
+</article>
+<footer class="foot">
+  {% if page.subject %}<a href="/subjects/#{{ page.subject | slugify }}">{{ page.subject }}</a><span class="sep">/</span>{% endif %}<a href="/">all notes</a>
+</footer>
