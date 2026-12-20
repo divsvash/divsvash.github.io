@@ -1,0 +1,20 @@
+---
+layout: base
+---
+{% assign notes = site.notes | sort: "date" | reverse %}
+{% if notes.size > 0 %}
+<ol class="notes">
+{% for note in notes %}
+  <li>
+    <a href="{{ note.url }}">
+      <span class="date">{{ note.date | date: "%d %b %Y" | downcase }}</span>
+      <span class="preview">{{ note.content | strip_html | normalize_whitespace | truncate: 90 }}</span>
+    </a>
+  </li>
+{% endfor %}
+</ol>
+{% else %}
+<p class="empty">nothing here yet.</p>
+<p class="empty-sub">notes go up as i learn things.</p>
+{% endif %}
+<footer class="foot"><a href="/subjects/">subjects</a></footer>
