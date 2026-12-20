@@ -114,7 +114,14 @@ article blockquote {
   color: var(--muted);
 }
 article hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
-article img { max-width: 100%; height: auto; border-radius: 3px; }
+article img {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  border-radius: 3px;
+  margin: 1.4em 0;
+}
 article a {
   text-decoration: underline;
   text-decoration-color: var(--faint);
