@@ -41,6 +41,8 @@ a { color: inherit; text-decoration: none; }
   margin: 0;
 }
 
+article .date { margin-bottom: 26px; }
+
 ol.notes {
   list-style: none;
   margin: 0;
@@ -137,4 +139,6 @@ article a:hover { text-decoration-color: var(--fg); }
   .wrap { padding: 64px 20px 110px; }
   body { font-size: 15px; }
   ol.notes li + li { margin-top: 32px; }
+  article .date { margin-bottom: 22px; }
+  article pre { font-size: 12.5px; }
 }

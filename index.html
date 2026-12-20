@@ -2,13 +2,15 @@
 layout: base
 ---
 {% assign notes = site.notes | sort: "date" | reverse %}
+{% assign nl = "
+" %}
 {% if notes.size > 0 %}
 <ol class="notes">
 {% for note in notes %}
   <li>
     <a href="{{ note.url }}">
       <span class="date">{{ note.date | date: "%d %b %Y" | downcase }}</span>
-      <span class="preview">{{ note.content | strip_html | normalize_whitespace | truncate: 90 }}</span>
+      <span class="preview">{{ note.content | strip_html | strip | split: nl | first | truncate: 90 }}</span>
     </a>
   </li>
 {% endfor %}
