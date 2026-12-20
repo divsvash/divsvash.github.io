@@ -1,0 +1,27 @@
+---
+layout: base
+title: subjects
+permalink: /subjects/
+---
+{% assign notes = site.notes | sort: "date" | reverse %}
+{% assign subjects = notes | map: "subject" | join: "|" | split: "|" | uniq | sort %}
+{% assign total = 0 %}{% for s in subjects %}{% if s != "" %}{% assign total = total | plus: 1 %}{% endif %}{% endfor %}
+{% if total > 0 %}
+<ul class="subjects">
+{% for s in subjects %}{% if s != "" %}
+  {% assign sn = notes | where: "subject", s %}
+  <li id="{{ s | slugify }}">
+    <h2>{{ s }}</h2>
+    <ul>
+    {% for note in sn %}
+      <li><span class="date">{{ note.date | date: "%d %b %Y" | downcase }}</span> <a href="{{ note.url }}">{{ note.content | strip_html | normalize_whitespace | truncate: 70 }}</a></li>
+    {% endfor %}
+    </ul>
+  </li>
+{% endif %}{% endfor %}
+</ul>
+{% else %}
+<p class="empty">no subjects yet.</p>
+<p class="empty-sub">a note picks one up when it has a #tag.</p>
+{% endif %}
+<footer class="foot"><a href="/">all notes</a></footer>
